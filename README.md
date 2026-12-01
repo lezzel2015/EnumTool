@@ -10,8 +10,19 @@ La versión publicada es **0.2.0**. Consulta el
 ## Instalación
 
 ```bash
-  pip install -r requirements.txt
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 ```
+
+### Adaptador MCP para Codex
+
+**El escaneo TCP mediante MCP está deshabilitado temporalmente.** El servidor
+rechaza las solicitudes con `PermissionError` antes de abrir conexiones. El
+bloqueo se mantendrá hasta que el servidor pueda verificar una autorización
+explícita y vigente para el destino y los puertos solicitados.
+
+La CLI de EnumTool sigue disponible. Las pruebas del adaptador sustituyen el
+escáner por un mock y usan las dependencias de `requirements-mcp.txt`.
 
 ## Uso básico
 
@@ -139,17 +150,17 @@ sudo python3 EnumTool.py -dI -t 192.168.0.0/16 -y
 
 Instalar dependencias de la aplicación y de pruebas:
 ```bash
-python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r requirements.txt
 ```
 
 Ejecutar la suite:
 ```bash
-python -m pytest -q
+.venv/bin/python -m pytest -q
 ```
 
 Generar un informe de cobertura:
 ```bash
-python -m pytest --cov=. --cov-report=term-missing
+.venv/bin/python -m pytest --cov=. --cov-report=term-missing
 ```
 
 GitHub Actions ejecuta la suite en Python 3.10, 3.11 y 3.12.
